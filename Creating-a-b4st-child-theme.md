@@ -1,1 +1,3 @@
-Test
+Here is the minimum that you need to create a WordPress child theme for **b4st**.
+
+In this example, the namespace `b4st_child` has been used for an example. You can use anything you prefer. And you can start with `b4st_child` and later do a global search-and-replace to swap it out for anything you prefer. (Be sure to also change the _folder name_ and the filenames too, e.g. `b4st_child/css/b4st_child.css`.)
