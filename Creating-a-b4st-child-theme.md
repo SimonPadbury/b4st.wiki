@@ -40,7 +40,7 @@ Text Domain:  b4st_child
 
 ### 3. Create a stylesheet folder and create your working stylesheet within it
 
-E.g. `css/b4st.css`
+E.g. `css/b4st_child.css`
 
 > I usually place a test style in here, so that I can prove that the enqueuing is really happening later.
 
