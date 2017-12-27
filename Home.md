@@ -1,1 +1,3 @@
 Welcome to the b4st wiki!
+
+See the stuff in the sidebar...
