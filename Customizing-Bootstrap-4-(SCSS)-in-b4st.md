@@ -307,7 +307,7 @@ You may also need a "kitchen sink" collection of all the Bootstrap 4 components,
 
 So here are a couple of options – from these you can copy all the Bootstrap stuff from the HTML file, and place it in a WordPress Post or Page, and away you go.
 
-###Atomic Boot Pug
+### Atomic Boot Pug
 
 This is a little side-project of mine. 
 
