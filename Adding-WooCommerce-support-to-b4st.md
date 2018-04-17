@@ -1,0 +1,156 @@
+[WooCommerce](https://woocommerce.com) is an eCommerce platform plugin for WordPress, developed by [Automattic](https://automattic.com) – the team behind WordPress.
+
+To use WooCommerce on any WordPress website, you need: 
+
+1. The [WooCommerce plugin](https://wordpress.org/plugins/woocommerce/) and 
+
+2. A WordPress theme that supports WooCommerce.
+
+WooCommerce-supporting WordPress themes range from the simple to the complex. A simple WooCommerce theme has the minimum required additions to enable it to support WooCommerce – and it uses the WooCommerce plugins's own front-end CSS to supply the styles required for the WooCommerce modules to be displayed correctly on the website.
+
+The WooCommerce plugin's front-end styles (currently, in 2018 at least) have minimal [flat design](https://en.wikipedia.org/wiki/Flat_design) – very similar to Bootstrap 4. Therefore they will fit in well as part of any website that it built upon Bootstrap 4. And that includes websites built upon [b4st](https://github.com/SimonPadbury/b4st).
+
+Follow the steps in this wiki to add the minimum required for WooCommerce support to b4st. For more information, go to the [WooCommerce docs (wiki on GitHub)](https://github.com/woocommerce/woocommerce/wiki).
+
+(You can, alternatively, add this WooCommerce support to a b4st child theme.)
+
+## (1.) Get the WooCommerce plugin
+
+In the dashboard of your (test or development) WordPress website, go to *Plugins* and click the *Add New* button. Then you can search to find the WooCommerce plugin. *Install* this plugin and *Activate* it.
+
+**If you need some example products:**
+
+During the WooCommerce plugin installation, you will see an option to install the Storefront theme (a WooCommerce example theme) plus some example products. Do that, so that you can get the sample products – but then switch back to using the b4st theme.
+
+## (2.) Add the WooCommerce pages to your navbar (menu)
+
+Go to **Appearance/Menus**, and you will see a few new **Pages** that have been created by the WooCommerce plugin. 
+
+- Store (US) / Shop (UK)
+
+- Cart
+
+- Checkout
+
+- My account
+
+Add these to your Navbar.
+
+## (3.) Add the WooCommerce support function
+
+At the bare minimum, your theme needs `add_theme_support( 'woocommerce' );` added somewhere in the functions file(s). I prefer to create a new, dedicated function file in the **functions/** folder called **b4st-woocommerce.php** and then `require` it on b4st's **functions.php**:
+
+```
+require get_template_directory() . '/functions/b4st-woocommerce.php';
+```
+
+This is my example function and action hook in **b4st-woocommerce.php**:
+
+```
+<?php
+/**
+ * WooCommerce Support
+ */
+
+function b4st_add_woocommerce_support() {
+    add_theme_support( 'woocommerce', array(
+        'thumbnail_image_width' => 150,
+        'single_image_width'    => 300,
+
+        'product_grid'          => array(
+            'default_rows'      => 3,
+            'min_rows'          => 2,
+            'max_rows'          => 8,
+            'default_columns'   => 4,
+            'min_columns'       => 2,
+            'max_columns'       => 4,
+        ),
+    ) );
+}
+add_action( 'after_setup_theme', 'b4st_add_woocommerce_support' );
+```
+
+(Note: while you are editing this file, you will need to switch to another WordPress theme and then back again to b4st, in order for this function to be used *after theme setup*.)
+
+See the WooCommerce Docs' [Declaring WooCommerce support in themes](https://github.com/woocommerce/woocommerce/wiki/Declaring-WooCommerce-support-in-themes) for more information.
+
+## (4.) Your theme needs a WooCommerce "page" template
+
+There must be (at least) one template in your theme that is dedicated to WooCommerce pages.
+
+Create a new file in your theme root directory and save it as **woocommerce.php**.
+
+Then copy the content of the **page.php** template into it, delete (the link to) the page loop, and replace it with the WooCommerce hook, `<?php  woocommerce_content(); ?>`. 
+
+I like to have WooCommerce templates full-width, so I also remove the sidebar. So my simple **woocommerce.php** has only this in it:
+
+```
+<?php get_header(); ?>
+
+<div class="container-responsive mt-5">
+  <div id="content" role="main">
+
+    <?php woocommerce_content(); ?>
+
+  </div><!-- /#content -->
+</div><!-- /.container-responsive -->
+
+<?php get_footer(); ?>
+```
+
+(Note: `.container-responsive` is a class that I have added to **theme/css/b4st.css**. It is a container wrapper similar to Bootstrap's **.container** except that it does not have set widths at the various Bootstrap media query widths. It maxes out at 1140px, same as the Bootstrap container.)
+
+You are at liberty to do what you want in your own design.
+
+## (5.) Fix a small conflict between WooCommerce and Bootstrap class names
+
+The WooCommerce plugin inserts modules on some pages (**Checkout** and **My Account**) that use a two column layout with column classes `.col-1` and `.col-2` – and the plugin's own front-end CSS styles these two half-width columns.
+
+Bootstrap, however, also uses these same class names `.col-1` and `.col-2` for its grid layout, but for column widths 1-twelth and 2-twelths.
+
+Since the WooCommerce plugin stylesheets are linked *earlier* in the webpage `<head>` than the b4st Bootstrap stylesheet, this means that the Bootstrap styles overrides the WooCommerce for these classes, and that messes up the layout.
+
+There is an easy CSS fix. Just add this to your stylesheet e.g. to `theme/css/b4st.css`:
+
+```
+.woocommerce .col-1,
+.woocommerce .col-2 {
+  max-width: none;
+}
+```
+
+That’s all you need for a basic setup for WooCommerce support in b4st. You’re good to go.
+
+## (6.) Optional: Add a shopping cart icon and status
+
+Many e-commerce websites display a shopping cart icon, with number of items and total value in the visitor's cart. This is usually placed in a top corner of web pages. You can do the same, by adding the following code wherever you want.
+
+For example, this shopping cart status module paste it within your navbar, after your Walker Menu (and after your navbar’s inline search form, if you have one). Or you could put it elsewhere in the header or in some other place(s).
+
+```
+<?php
+	global $woocommerce;
+	$viewing_cart = __('View your shopping cart', 'b4st');
+	$start_shopping = __('Start shopping', 'b4st');
+	$cart_url = wc_get_cart_url();
+	$shop_page_url = get_permalink( wc_get_page_id ('shop') );
+	$cart_contents_count = $woocommerce -> cart -> cart\_contents\_count;
+	$cart_contents = sprintf(_n('%d item', '%d items', $cart_contents_count, 'b4st'), $cart_contents_count);
+	$cart_total = $woocommerce -> cart -> get_cart_total();
+  
+	if ($cart_contents_count == 0) {
+		$b4st_woo_cart = '<a class="wcmenucart-contents" href="'. $shop_page_url .'" title="'. $start_shopping .'">';
+	} else {
+		$b4st_woo_cart = '<a class="wcmenucart-contents" href="'. $cart_url .'" title="'. $viewing_cart .'">';
+	}
+
+	// Font Awesome 5 shopping cart icon
+	$b4st_woo_cart .= '<i class="fas fa-shopping-cart"></i> ';
+	$b4st_woo_cart .= $cart_contents.' - '. $cart_total;
+	$b4st_woo_cart .= '</a>';
+
+	echo $b4st_woo_cart;
+?>
+```
+
+The code above is based on [https://sridharkatakam.com/adding-cart-icon-number-items-total-cost-nav-menu-using-woocommerce/](https://sridharkatakam.com/adding-cart-icon-number-items-total-cost-nav-menu-using-woocommerce/).
