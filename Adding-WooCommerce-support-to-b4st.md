@@ -129,27 +129,27 @@ For example, this shopping cart status module paste it within your navbar, after
 
 ```
 <?php
-	global $woocommerce;
-	$viewing_cart = __('View your shopping cart', 'b4st');
-	$start_shopping = __('Start shopping', 'b4st');
-	$cart_url = wc_get_cart_url();
-	$shop_page_url = get_permalink( wc_get_page_id ('shop') );
-	$cart_contents_count = $woocommerce -> cart -> cart\_contents\_count;
-	$cart_contents = sprintf(_n('%d item', '%d items', $cart_contents_count, 'b4st'), $cart_contents_count);
-	$cart_total = $woocommerce -> cart -> get_cart_total();
+  global $woocommerce;
+  $viewing_cart = __('View your shopping cart', 'b4st');
+  $start_shopping = __('Start shopping', 'b4st');
+  $cart_url = wc_get_cart_url();
+  $shop_page_url = get_permalink( wc_get_page_id ('shop') );
+  $cart_contents_count = $woocommerce -> cart -> cart\_contents\_count;
+  $cart_contents = sprintf(_n('%d item', '%d items', $cart_contents_count, 'b4st'), $cart_contents_count);
+  $cart_total = $woocommerce -> cart -> get_cart_total();
   
-	if ($cart_contents_count == 0) {
-		$b4st_woo_cart = '<a class="wcmenucart-contents" href="'. $shop_page_url .'" title="'. $start_shopping .'">';
-	} else {
-		$b4st_woo_cart = '<a class="wcmenucart-contents" href="'. $cart_url .'" title="'. $viewing_cart .'">';
-	}
+  if ($cart_contents_count == 0) {
+    $b4st_woo_cart = '<a class="wcmenucart-contents" href="'. $shop_page_url .'" title="'. $start_shopping .'">';
+  } else {
+    $b4st_woo_cart = '<a class="wcmenucart-contents" href="'. $cart_url .'" title="'. $viewing_cart .'">';
+  }
 
-	// Font Awesome 5 shopping cart icon
-	$b4st_woo_cart .= '<i class="fas fa-shopping-cart"></i> ';
-	$b4st_woo_cart .= $cart_contents.' - '. $cart_total;
-	$b4st_woo_cart .= '</a>';
+  // Font Awesome 5 shopping cart icon
+  $b4st_woo_cart .= '<i class="fas fa-shopping-cart"></i> ';
+  $b4st_woo_cart .= $cart_contents.' - '. $cart_total;
+  $b4st_woo_cart .= '</a>';
 
-	echo $b4st_woo_cart;
+  echo $b4st_woo_cart;
 ?>
 ```
 
