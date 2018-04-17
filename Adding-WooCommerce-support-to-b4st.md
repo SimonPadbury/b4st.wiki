@@ -125,7 +125,7 @@ That’s all you need for a basic setup for WooCommerce support in b4st. You’r
 
 Many e-commerce websites display a shopping cart icon, with number of items and total value in the visitor's cart. This is usually placed in a top corner of web pages. You can do the same, by adding the following code wherever you want.
 
-For example, this shopping cart status module paste it within your navbar, after your Walker Menu (and after your navbar’s inline search form, if you have one). Or you could put it elsewhere in the header or in some other place(s).
+For example, paste this shopping cart status module within your navbar, after your Walker Menu (and after your navbar’s inline search form, if you have one). Or you could put it elsewhere in the header or in some other place(s).
 
 ```
 <?php
