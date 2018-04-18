@@ -2,15 +2,16 @@ Do you need to create a [WordPress child theme](https://codex.wordpress.org/Chil
 
 But if you prefer or need to work off if a child theme, Here is the minimum that you need to create a  for b4st.**
 
-> In this tutorial, the namespace `b4st_child` has been used for an example. You can use anything that you prefer. And you can start with `b4st_child` and later do a global search-and-replace to swap it out for anything that you prefer. (Be sure to also change the _folder name_ and the filenames too, e.g. `b4st_child/css/b4st_child.css`.)
-
 This tutorial will give you a minimum child theme with the following folder/file structure:
 
 ```
 b4st-master        <== The b4st master theme, as downloaded from GitHub
 
-b4st_child/
-  ├── css/b4st_child.css
+b4st-child/
+  |
+  ├── css/
+  |    └──b4st-child.css
+  |
   ├── functions.php
   └── style.css
 ```
@@ -19,7 +20,7 @@ b4st_child/
 
 ### 1. Create a child theme root folder
 
-And give it a name, e.g. `b4st_child/`
+And give it a name, e.g. `b4st-child/`
 
 ### 2. Create a base stylesheet with front matter
 
@@ -40,13 +41,13 @@ Text Domain:  b4st_child
 
 ### 3. Create a stylesheet folder and create your working stylesheet within it
 
-E.g. `css/b4st_child.css`
+E.g. `css/b4st-child.css`
 
 > I usually place a test style in here, so that I can prove that the enqueuing is really happening later.
 
 ```
 body {
-  background-color: lime;
+  background-color: yellow;
 }
 ```
 
@@ -62,7 +63,7 @@ In the functions file, add an enqueue pointing to your working stylesheet:
 function b4st_child_enqueues() {
 
   wp_enqueue_style( 'b4st_child',
-    get_stylesheet_directory_uri() . '/css/b4st_child.css', false, null);
+    get_stylesheet_directory_uri() . '/css/b4st-child.css', false, null);
 
   /* Enqueue your own styles in here */
 
@@ -70,8 +71,6 @@ function b4st_child_enqueues() {
 
 }
 add_action('wp_enqueue_scripts', 'b4st_child_enqueues', 101);
-
-?>
 ```
 
 Notice that the 'add_action' line ends with `101`? This guarantees that the child stylesheet 
@@ -79,6 +78,6 @@ Notice that the 'add_action' line ends with `101`? This guarantees that the chil
 
 ### 5. In the WordPress admin for your (development) website, select and activate your child theme
 
-Assuming that you had the master theme [b4st](https://github.com/SimonPadbury/b4st) already installed and activated, you will see no error messages, and only one change in the frontend when you refresh the browser: the `<body>` turned lime green. How refreshing!
+Assuming that you had the master theme [b4st](https://github.com/SimonPadbury/b4st) already installed and activated, you will see no error messages, and only one change in the frontend when you refresh the browser: the `<body>` turned yellow. Just as you hoped it would.
 
 _If you've come this far, then you know where you're going from now on._
