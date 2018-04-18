@@ -34,7 +34,7 @@ Go to **Appearance/Menus**, and you will see a few new **Pages** that have been 
 
 - My account
 
-Add these to your Navbar.
+Add these to your navbar.
 
 ## (3.) Add the WooCommerce support function
 
