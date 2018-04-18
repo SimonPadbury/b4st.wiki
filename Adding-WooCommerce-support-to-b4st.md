@@ -121,7 +121,25 @@ There is an easy CSS fix. Just add this to your stylesheet e.g. to `theme/css/b4
 
 That’s all you need for a basic setup for WooCommerce support in b4st. You’re good to go.
 
-## (6.) Optional: Add a shopping cart icon and status
+## (6.) Optional: How to use the Store (US) / Shop (UK) as your homepage
+
+By default, WordPress is set to display the blog index as your homepage. You can change that in **Settings/Reading**. 
+
+But first, if your blog index is not to be your Homepage, then you need to create a menu link so that your visitors can still get to your blog (assuming that you have a blog). Here's how you do that:
+
+1. Start a new **Page** and give it a title (E.g. Blog). _Leave the content empty_ – it's not going to be used – and then **Publish** this empty page.
+
+2. In **Appearance/Menus** and add this (e.g. Blog) page to your navbar menu.
+
+3. Now go to **Settings/Reading** and in the section "Your homepage displays", move the radiobox selector dot to "A static page (select below):". Now, in the two dropdowns, select:
+
+* **Homepage:** your Store (US) / Shop (UK)
+
+* **Posts:** your (e.g. Blog) page
+
+Click the **Save changes** button, and then go to the front and of your website and refresh your browser.
+
+## (7.) Optional: Add a shopping cart icon and status
 
 Many e-commerce websites display a shopping cart icon, with number of items and total value in the visitor's cart. This is usually placed in a top corner of web pages. You can do the same, by adding the following code wherever you want.
 
