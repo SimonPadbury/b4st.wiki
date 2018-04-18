@@ -119,7 +119,7 @@ There is an easy CSS fix. Just add this to your stylesheet e.g. to `theme/css/b4
 }
 ```
 
-That’s all you need for a basic setup for WooCommerce support in b4st. You’re good to go.
+_That’s all you need for a basic setup for WooCommerce support in b4st. You’re good to go._
 
 ## (6.) Optional: How to use the Store (US) / Shop (UK) as your homepage
 
