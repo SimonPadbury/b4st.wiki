@@ -12,7 +12,7 @@ The WooCommerce plugin's front-end styles (currently, in 2018 at least) have min
 
 Follow the steps in this wiki to add the minimum required for WooCommerce support to b4st. For more information, go to the [WooCommerce docs (wiki on GitHub)](https://github.com/woocommerce/woocommerce/wiki).
 
-(You can, alternatively, add this WooCommerce support to a b4st child theme.)
+> You can, alternatively, add this WooCommerce support to a b4st child theme.
 
 ## (1.) Get the WooCommerce plugin
 
@@ -38,7 +38,9 @@ Add these to your Navbar.
 
 ## (3.) Add the WooCommerce support function
 
-At the bare minimum, your theme needs `add_theme_support( 'woocommerce' );` added somewhere in the functions file(s). I prefer to create a new, dedicated function file in the **functions/** folder called **b4st-woocommerce.php** and then `require` it on b4st's **functions.php**:
+At the bare minimum, your theme needs `add_theme_support( 'woocommerce' );` added somewhere in the functions file(s). 
+
+> I prefer to create a new, dedicated function file in the **functions/** folder called **b4st-woocommerce.php** and then `require` it on b4st's **functions.php**:
 
 ```
 require get_template_directory() . '/functions/b4st-woocommerce.php';
@@ -70,7 +72,7 @@ function b4st_add_woocommerce_support() {
 add_action( 'after_setup_theme', 'b4st_add_woocommerce_support' );
 ```
 
-(Note: while you are editing this file, you will need to switch to another WordPress theme and then back again to b4st, in order for this function to be used *after theme setup*.)
+**Note:** while you are editing this file, you will need to switch to another WordPress theme and then back again to b4st, in order for this function to be used *after theme setup*.
 
 See the WooCommerce Docs' [Declaring WooCommerce support in themes](https://github.com/woocommerce/woocommerce/wiki/Declaring-WooCommerce-support-in-themes) for more information.
 
@@ -82,7 +84,7 @@ Create a new file in your theme root directory and save it as **woocommerce.php*
 
 Then copy the content of the **page.php** template into it, delete (the link to) the page loop, and replace it with the WooCommerce hook, `<?php  woocommerce_content(); ?>`. 
 
-I like to have WooCommerce templates full-width, so I also remove the sidebar. So my simple **woocommerce.php** has only this in it:
+> I like to have WooCommerce templates full-width, so I also remove the sidebar. So my simple **woocommerce.php** has only this in it:
 
 ```
 <?php get_header(); ?>
@@ -98,7 +100,7 @@ I like to have WooCommerce templates full-width, so I also remove the sidebar. S
 <?php get_footer(); ?>
 ```
 
-(Note: `.container-responsive` is a class that I have added to **theme/css/b4st.css**. It is a container wrapper similar to Bootstrap's **.container** except that it does not have set widths at the various Bootstrap media query widths. It maxes out at 1140px, same as the Bootstrap container.)
+**Note:** `.container-responsive` is a class that I have added to **theme/css/b4st.css**. It is a container wrapper similar to Bootstrap's **.container** except that it does not have set widths at the various Bootstrap media query widths. It maxes out at 1140px, same as the Bootstrap container.)
 
 You are at liberty to do what you want in your own design.
 
@@ -119,7 +121,7 @@ There is an easy CSS fix. Just add this to your stylesheet e.g. to `theme/css/b4
 }
 ```
 
-_That’s all you need for a basic setup for WooCommerce support in b4st. You’re good to go._
+> That’s all you need for a basic setup for WooCommerce support in b4st. You’re good to go.
 
 ## (6.) Optional: How to use the Store (US) / Shop (UK) as your homepage
 
