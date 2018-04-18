@@ -12,7 +12,7 @@ The WooCommerce plugin's front-end styles (currently, in 2018 at least) have min
 
 Follow the steps in this wiki to add the minimum required for WooCommerce support to b4st. For more information, go to the [WooCommerce docs (wiki on GitHub)](https://github.com/woocommerce/woocommerce/wiki).
 
-> You can, alternatively, add this WooCommerce support to a b4st child theme.
+> You can, alternatively, add this WooCommerce support to a b4st child theme. There's a tutorial for that, at [https://github.com/SimonPadbury/b4st/wiki/Adding-WooCommerce-support-to-a-b4st-child-theme](https://github.com/SimonPadbury/b4st/wiki/Adding-WooCommerce-support-to-a-b4st-child-theme).
 
 ## (1.) Get the WooCommerce plugin
 
