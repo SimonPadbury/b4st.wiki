@@ -1,4 +1,4 @@
-> This tutorial is for people who are not familiar with using command line apps (NDM, Node.js, Gulp, Bower, Webpack, etc.) Here I will explain how to get started with Bootstrap SCSS using preprocessor software with a Graphical User Interfce (GUI).
+> This tutorial is for people who are not familiar with using command line apps (NDM, Node.js, Gulp, Bower, Webpack, etc.). Here I will explain how to get started with Bootstrap SCSS using preprocessor software with a Graphical User Interfce (GUI).
 
 ## Introduction
 
