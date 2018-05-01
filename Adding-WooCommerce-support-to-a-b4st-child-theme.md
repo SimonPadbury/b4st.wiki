@@ -140,7 +140,7 @@ Many e-commerce websites display a shopping cart icon, with number of items and 
 
 In a child theme, you will first need to replicate any b4st (parent theme) template file that you need to modify for this purpose.
 
-For example, if you want to add this  WooCommerce cart status module to your navbar, replicate the entire `header.php` in your child theme root folder, and then paste the followinf code snippet within your navbar, after your Walker Menu (and after your navbar’s inline search form, if you have one).
+For example, if you want to add this  WooCommerce cart status module to your navbar, replicate the entire `header.php` in your child theme root folder, and then paste the following code snippet within your navbar, after your Walker Menu (and after your navbar’s inline search form, if you have one).
 
 ```
 <?php
