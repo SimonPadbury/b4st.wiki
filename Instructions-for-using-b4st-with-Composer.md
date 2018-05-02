@@ -1,8 +1,6 @@
-# Composer Instructions
+You may want to use [Composer](https://getcomposer.org) (a dependency manager for PHP) for installing and updating the b4st theme inside your WordPress project. 
 
-You may want to use composer for installing and updating the b4st theme inside your WordPress project. 
-
-Add the following snippet to your composer.json file. Then run `composer update`. 
+Add the following snippet to your `composer.json` file. Then run `composer update`. 
 
 ```
 {
