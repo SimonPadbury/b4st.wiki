@@ -143,34 +143,53 @@ Click the **Save changes** button, and then go to the front and of your website 
 
 ## (7.) Optional: Add a shopping cart icon and status
 
-Many e-commerce websites display a shopping cart icon, with number of items and total value in the visitor's cart. This is usually placed in a top corner of web pages. You can do the same, by adding the following code wherever you want.
+Many e-commerce websites display a shopping cart icon with the number of items in the visitor's cart (this module also linking to the cart page). This is usually placed in a top corner of web pages. You can do the same, by adding the following code wherever you want.
 
 For example, paste this shopping cart status module within your navbar, after your Walker Menu (and after your navbar’s inline search form, if you have one). Or you could put it elsewhere in the header or in some other place(s).
 
 ```
-<?php
-  global $woocommerce;
-  $viewing_cart = __('View your shopping cart', 'b4st');
-  $start_shopping = __('Start shopping', 'b4st');
-  $cart_url = wc_get_cart_url();
-  $shop_page_url = get_permalink( wc_get_page_id ('shop') );
-  $cart_contents_count = $woocommerce -> cart -> cart_contents_count;
-  $cart_contents = sprintf(_n('%d item', '%d items', $cart_contents_count, 'b4st'), $cart_contents_count);
-  $cart_total = $woocommerce -> cart -> get_cart_total();
-  
-  if ($cart_contents_count == 0) {
-    $b4st_woo_cart = '<a class="wcmenucart-contents" href="'. $shop_page_url .'" title="'. $start_shopping .'">';
-  } else {
-    $b4st_woo_cart = '<a class="wcmenucart-contents" href="'. $cart_url .'" title="'. $viewing_cart .'">';
-  }
+<div class="mx-2">
+<?php if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
 
-  // Font Awesome 5 shopping cart icon
-  $b4st_woo_cart .= '<i class="fas fa-shopping-cart"></i> ';
-  $b4st_woo_cart .= $cart_contents.' - '. $cart_total;
-  $b4st_woo_cart .= '</a>';
+  $cart_contents_count = WC()->cart->cart_contents_count;
 
-  echo $b4st_woo_cart;
-?>
+  ?>
+  <a class="cart-contents" href="<?php echo WC()->cart->get_cart_url(); ?>" title="<?php _e( 'View your shopping cart' ); ?>">
+
+    <?php /* if ( $cart_contents_count > 0 ) { */ ?>
+      <i class="fas fa-shopping-cart"></i>
+      <?php echo esc_html( $cart_contents_count ); ?>
+    <?php /* } */ ?>
+  </a>
+<?php } ?>
+</div>
 ```
 
-The code above is based on [https://sridharkatakam.com/adding-cart-icon-number-items-total-cost-nav-menu-using-woocommerce/](https://sridharkatakam.com/adding-cart-icon-number-items-total-cost-nav-menu-using-woocommerce/).
+The above code will add a shipping cart icon, the cart status (number of items), and it will link to the cart page. But that is not enough – because the cart status will only update on page (re)load. You will need the number of items to update every time a visitor adds or removes items from the cart. Therefore, add the following also to your functions, in `b4st-woocommerce.php`:
+
+```
+/**
+ * Update navbar mini-cart (not only when page is refreshed)
+ */
+
+function b4st_add_to_cart_fragments( $fragments ) {
+ 
+  ob_start();
+  $cart_contents_count = WC()->cart->cart_contents_count;
+  ?>
+  <a class="cart-contents" href="<?php echo WC()->cart->get_cart_url(); ?>" title="<?php _e( 'View your shopping cart' ); ?>">
+
+    <?php /* if ( $cart_contents_count > 0 ) { */ ?>
+      <i class="fas fa-shopping-cart"></i>
+      <?php echo esc_html( $cart_contents_count ); ?>
+    <?php /* } */ ?>
+    
+  </a>
+  <?php 
+  $fragments['a.cart-contents'] = ob_get_clean();
+  return $fragments;
+}
+add_filter( 'woocommerce_add_to_cart_fragments', 'b4st_add_to_cart_fragments' );
+```
+
+The code above is based on [https://isabelcastillo.com/woocommerce-cart-icon-count-theme-header](https://isabelcastillo.com/woocommerce-cart-icon-count-theme-header).
