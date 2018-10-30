@@ -1,8 +1,6 @@
 Do you need to create a [WordPress child theme](https://codex.wordpress.org/Child_Themes) in order to use [b4st](https://github.com/SimonPadbury/b4st)? No. In and of itself, b4st is a Bootstrap 4 starter theme, for Wordpress. Hence the name _b4st_.
 
-But if you prefer or need to work off of a child theme, Here is the minimum that you need to create a  for b4st.**
-
-This tutorial will give you a minimum child theme with the following folder/file structure:
+But if you prefer or need to work off of a child theme, this tutorial will give you a minimum child theme with the following folder/file structure:
 
 ```
 b4st-master        <== The b4st master theme, as downloaded from GitHub
