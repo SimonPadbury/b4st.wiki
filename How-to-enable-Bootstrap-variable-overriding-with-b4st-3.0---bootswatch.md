@@ -42,10 +42,10 @@ Simply run
 Then change the b4st.scss by adding the two bootswatch scss files (make sure to place them around the bootstrap.scss import call)
 <pre>
 //we are also adding bootswatch (change [theme] to the theme name)
-@import "../../node_modules/dist/[theme]/variables";
+@import "../../node_modules/bootswatch/dist/[theme]/variables";
 
 //Load bootstrap style via npm
 @import '../../node_modules/bootstrap/scss/bootstrap';
 
 //don't forget this
-@import "../../node_modules//dist/[theme]/bootswatch";</pre>
+@import "../../node_modules/bootswatch/dist/[theme]/bootswatch";</pre>
